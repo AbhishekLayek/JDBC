@@ -1,0 +1,40 @@
+package bank_project;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Select_Using_ExecuteQuery {
+	public static void main(String[] args) {
+		try{
+			
+			// 1. Load Driver Software
+			Class.forName("org.postgresql.Driver");
+			
+			// 2. Create Connection Object
+			Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/jdbcdb", "postgres", "root");
+			
+			// 3. Create Statement Object
+			Statement stmt = con.createStatement();
+			
+			// 4. Execute Query : Select Record From Bank Using executeQuery()
+			ResultSet rs = stmt.executeQuery("select * from bank");
+			
+			while(rs.next()) {
+				Long acc_no = rs.getLong(1);
+				String user_name = rs.getString(2);
+				String email_id = rs.getString(3);
+				Long mob = rs.getLong(4);
+				String acc_type = rs.getString(5);
+				Long balance = rs.getLong(6);
+				
+				System.out.println(acc_no + "  " + user_name + "  " + email_id + "  " + mob + "  " + acc_type + "  " + balance);
+			}
+		}
+		catch(ClassNotFoundException | SQLException e) {
+			e.printStackTrace();
+		}
+	}
+}
